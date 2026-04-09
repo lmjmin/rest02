@@ -21,7 +21,7 @@ public class MemberController {
 		String username = (String)request.getAttribute("username");
 		String role = (String)request.getAttribute("role");
 		
-		if(!"MEMBER".equals(role) && !"ADMIN".equals(role)) {
+		if(!"ROLE_MEMBER".equals(role) && !"ROLE_ADMIN".equals(role)) {
 		    return ResponseEntity.status(HttpStatus.FORBIDDEN)
 		            .body(Map.of("message", "멤버만 접근 가능"));
 		}

@@ -18,7 +18,16 @@ function login(){
 	.then(response => response.json())
 	.then(data => {
 		console.log('Success: ',data);
-		localStorage.setItem('accessToken',data.token);
+		localStorage.setItem('accessToken', data.token);
+
+		document.getElementById("result").innerText = data.message;
+		if(data.message.includes("ROLE_ADMIN")){
+		        window.location.href = "/admin/dashboard";
+		    } else {
+		        window.location.href = "/member/hello";
+		    }
+
+		
 	})
 	.catch(error => {
 		console.error('로그인 실패:', error);
@@ -26,14 +35,7 @@ function login(){
 	});
 }
 
-const token = localStorage.getItem('accessToken');
 
-fetch('/api/member/mypage', {
-  method: 'GET',
-  headers: {
-    'Authorization': 'Bearer ' + token
-  }
-})
 
 function callMember() {
     const token = localStorage.getItem("accessToken");
@@ -44,10 +46,16 @@ function callMember() {
             "Authorization": "Bearer " + token
         }
     })
-    .then(response => response.json())
+    .then(response =>	{
+	    if(!response.ok){
+	        throw new Error("권한 없음");
+	    }
+	    return response.json();
+	})
     .then(data => {
         console.log("멤버 응답:", data);
         document.getElementById("result").innerText = data.message;
+		window.location.href = "/member/hello"
     })
     .catch(error => {
         console.error("멤버 요청 오류:", error);
@@ -64,10 +72,16 @@ function callAdmin() {
             "Authorization": "Bearer " + token
         }
     })
-    .then(response => response.json())
+    .then(response => 	{
+	    if(!response.ok){
+	        throw new Error("권한 없음");
+	    }
+	    return response.json();
+	})
     .then(data => {
         console.log("관리자 응답:", data);
         document.getElementById("result").innerText = data.message;
+		window.location.href = "/admin/dashboard"
     })
     .catch(error => {
         console.error("관리자 요청 오류:", error);

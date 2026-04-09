@@ -19,7 +19,7 @@ public class AdminController {
 		String username = (String)request.getAttribute("username");
 		String role = (String)request.getAttribute("role");
 		
-		if(!"ADMIN".equals(role)) {
+		if(!"ROLE_ADMIN".equals(role)) {
 		    return ResponseEntity.status(HttpStatus.FORBIDDEN)
 		            .body(Map.of("message", "관리자만 접근 가능"));
 		}

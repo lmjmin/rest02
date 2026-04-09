@@ -10,4 +10,14 @@ public class MainController {
 	public String root() {
 		return "index";
 	}
+	
+	@GetMapping("/member/hello")
+	public String hello() {
+		return "hello";
+	}
+	
+	@GetMapping("/admin/dashboard")
+	public String dashboard() {
+		return "dashboard";
+	}
 }
